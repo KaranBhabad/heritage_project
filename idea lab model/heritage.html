@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heritage Map — Mira-Bhayandar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Mira-Bhayandar Heritage</h1>
+      <nav>
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="heritage.html" class="nav-item active">Heritage Map</a>
+        <a href="artisans.html" class="nav-item">Artisans</a>
+        <a href="festival.html" class="nav-item">Festivals</a>
+        <a href="gallery.html" class="nav-item">Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Heritage Map</h2>
+      <p>Click pins to see short descriptions of heritage spots.</p>
+
+      <div class="map-card">
+        <!-- simple svg map placeholder with clickable pins -->
+        <svg viewBox="0 0 800 420" class="map-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" rx="10" fill="#f6fbff"/>
+          <!-- land shapes -->
+          <g fill="#dfefff">
+            <ellipse cx="200" cy="200" rx="140" ry="80"/>
+            <ellipse cx="460" cy="120" rx="150" ry="70"/>
+            <ellipse cx="600" cy="300" rx="120" ry="60"/>
+          </g>
+
+          <!-- pins -->
+          <g class="pin" data-title="Old Temple" data-desc="Historic temple with coastal rituals" transform="translate(190,160)">
+            <circle cx="0" cy="0" r="10" fill="#0b6cff"/>
+          </g>
+
+          <g class="pin" data-title="Fishermen Beach" data-desc="Coastal fishing community & traditional boats" transform="translate(470,120)">
+            <circle cx="0" cy="0" r="10" fill="#0b6cff"/>
+          </g>
+
+          <g class="pin" data-title="Handicraft Hub" data-desc="Cluster of local artisans and craft stalls" transform="translate(605,300)">
+            <circle cx="0" cy="0" r="10" fill="#0b6cff"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="pin-info" class="pin-info">
+        <h4 id="pin-title">Click a pin</h4>
+        <p id="pin-desc">Select a pin on the map to view details about the heritage site and suggested visits.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Project demo — Idea Lab 3</p>
+    </div>
+  </footer>
+
+  <script>
+    // map pin interaction
+    document.querySelectorAll('.map-svg .pin').forEach(p => {
+      p.style.cursor = 'pointer';
+      p.addEventListener('click', () => {
+        const title = p.getAttribute('data-title');
+        const desc = p.getAttribute('data-desc');
+        document.getElementById('pin-title').textContent = title;
+        document.getElementById('pin-desc').textContent = desc;
+      });
+    });
+  </script>
+</body>
+</html>
